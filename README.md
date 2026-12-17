@@ -2,7 +2,7 @@
 
 A MUI 3.8 GUI application for editing [Roadshow](http://roadshow.apc-tcp.de/index-en.php) network interface configuration files on AmigaOS 3.x.
 
-![AmigaOS](https://img.shields.io/badge/AmigaOS-3.x-blue) ![MUI](https://img.shields.io/badge/MUI-3.8-green) ![License](https://img.shields.io/badge/License-Public%20Domain-brightgreen)
+![AmigaOS](https://img.shields.io/badge/AmigaOS-3.x-blue) ![MUI](https://img.shields.io/badge/MUI-3.8-green) ![GCC](https://img.shields.io/badge/GCC-6.5_m68k--amigaos-orange) ![License](https://img.shields.io/badge/License-Public%20Domain-brightgreen)
 
 ## Overview
 
@@ -57,17 +57,15 @@ EditInterface Work:MyConfigs/Ethernet
 
 ## Building
 
-### SAS/C 6.x
+EditInterface is built with GCC 6.5 (`m68k-amigaos-gcc`, [amiga-gcc](https://github.com/bebbo/amiga-gcc)) as a cross-compiler, with libnix, the NDK, the MUI headers and `libmui`:
 
 ```
-smake
+make
 ```
 
-### VBCC
+If the compiler is not in your `PATH`: `make CC=/path/to/m68k-amigaos-gcc`. `make clean` removes the built program.
 
-```
-make -f Makefile.vbcc
-```
+EditInterface is also built into [NetIfManager](https://github.com/TuKo1982/NetIfManager) (its Edit button) and into the NetIfManager module of UniPrefs: the three share the same editor code and are kept in sync.
 
 ## Configuration Files
 
@@ -80,6 +78,14 @@ EditInterface reads and writes the following Roadshow configuration files:
 | `DEVS:Internet/name_resolution` | DNS servers and domain name |
 
 ## Changelog
+
+### 1.3 (17.12.2026)
+- Same editor code as NetIfManager 1.5 and the UniPrefs NetIfManager module 0.8 (kept in sync)
+- Save keeps the lines it does not know: other keywords of the interface file, other routes, other `name_resolution` lines (search, a fourth nameserver) are written back under `# Other settings` (1.2 dropped them)
+- Long lines (over 511 characters) are read whole
+- A failed write is reported ("Failed to write configuration file!")
+- No output window when an interface is not online: `ShowNetStatus` and `OpenURL` run with their input and output on NIL:
+- Built with GCC 6.5 (SAS/C dropped)
 
 ### 1.2 (09.02.2026)
 - Live DHCP parameters now retrieved by parsing `ShowNetStatus` output instead of using `bsdsocket.library` directly
